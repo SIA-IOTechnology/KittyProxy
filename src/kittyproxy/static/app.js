@@ -10833,14 +10833,14 @@ function renderTechTab(flow) {
         html += '<div style="background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">';
         html += '<h3 style="margin-top: 0; color: #333; display: flex; align-items: center; gap: 8px;">';
         html += '<span class="material-symbols-outlined" style="font-size: 24px; color: #fbc02d;">lightbulb</span>';
-        html += `Suggestions de Modules (${moduleSuggestions.length})</h3>`;
+        html += `Suggested Modules (${moduleSuggestions.length})</h3>`;
         moduleSuggestions.slice(0, 5).forEach((sugg, index) => {
             const priorityColor = sugg.priority === 'high' ? '#f44336' : sugg.priority === 'medium' ? '#ff9800' : '#4caf50';
             html += `<div style="background: #f8f9fa; padding: 16px; border-radius: 8px; margin-bottom: 12px; border-left: 4px solid ${priorityColor}; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;">`;
 
             html += `<div style="flex: 1; cursor: pointer;" onclick="openModuleSuggestion('${sugg.module}', '${flow.id}')" onmouseover="this.style.opacity='0.8'" onmouseout="this.style.opacity='1'">`;
             html += `<div style="font-weight: 600; color: #333; margin-bottom: 6px; font-size: 15px;">${sugg.module}</div>`;
-            html += `<div style="font-size: 13px; color: #666; margin-bottom: 8px;">Score: ${sugg.score || 0} | Priorité: <span style="color: ${priorityColor}; font-weight: 600;">${(sugg.priority || 'low').toUpperCase()}</span></div>`;
+            html += `<div style="font-size: 13px; color: #666; margin-bottom: 8px;">Score: ${sugg.score || 0} | Priority: <span style="color: ${priorityColor}; font-weight: 600;">${(sugg.priority || 'low').toUpperCase()}</span></div>`;
             if (sugg.reasons && sugg.reasons.length > 0) {
                 html += `<div style="display: flex; flex-wrap: wrap; gap: 6px;">`;
                 sugg.reasons.slice(0, 3).forEach(reason => {
@@ -12366,7 +12366,7 @@ async function showTechDetection() {
         html += '<div style="background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">';
         html += '<h3 style="margin-top: 0; color: #333; display: flex; align-items: center; gap: 8px;">';
         html += '<span class="material-symbols-outlined" style="font-size: 20px;">lightbulb</span>';
-        html += `Suggestions de Modules (${sortedSuggestions.length})</h3>`;
+        html += `Suggested Modules (${sortedSuggestions.length})</h3>`;
         html += '<p style="color: #666; margin-bottom: 16px; font-size: 14px;">Suggested modules based on detected technologies</p>';
 
         sortedSuggestions.forEach((sugg, index) => {
@@ -12381,7 +12381,7 @@ async function showTechDetection() {
             html += `<div style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 8px;">`;
             html += `<div style="flex: 1;">`;
             html += `<div style="font-weight: 600; color: #333; margin-bottom: 4px;">${sugg.module}</div>`;
-            html += `<div style="font-size: 12px; color: #666;">Score: ${sugg.score} | Priorité: <span style="color: ${priorityColor}; font-weight: 500;">${sugg.priority.toUpperCase()}</span></div>`;
+            html += `<div style="font-size: 12px; color: #666;">Score: ${sugg.score} | Priority: <span style="color: ${priorityColor}; font-weight: 500;">${sugg.priority.toUpperCase()}</span></div>`;
             html += `</div>`;
             html += `<span style="background: ${priorityColor}; color: white; padding: 4px 12px; border-radius: 12px; font-size: 11px; font-weight: 500;">#${index + 1}</span>`;
             html += `</div>`;
